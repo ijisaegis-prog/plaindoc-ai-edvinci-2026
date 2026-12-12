@@ -1,0 +1,5 @@
+node_modules/
+artifacts/e2e/
+*.log
+.DS_Store
+Thumbs.db

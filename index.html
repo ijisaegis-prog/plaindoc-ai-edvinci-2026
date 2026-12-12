@@ -6,46 +6,156 @@
   <title>PlainDoc — Understand the document, keep the evidence</title>
   <style>
     :root{color-scheme:dark;--bg:#0b1220;--panel:#121d31;--panel2:#18263d;--line:#2a3b56;--ink:#eef4ff;--muted:#a9b8ce;--blue:#73c7ff;--mint:#a4f4d0;--amber:#ffd18a;--red:#ffb0a9}
-    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#183052 0,transparent 35%),var(--bg);color:var(--ink);font:16px/1.55 system-ui,"Segoe UI",sans-serif}button,input,textarea{font:inherit}header{max-width:1160px;margin:auto;padding:30px 22px 18px;display:flex;justify-content:space-between;align-items:center;gap:20px}.brand{font-weight:800;font-size:20px;letter-spacing:-.03em}.brand span{color:var(--blue)}.hero{max-width:1160px;margin:0 auto;padding:8px 22px 28px}.kicker{text-transform:uppercase;color:var(--mint);font-size:12px;font-weight:800;letter-spacing:.13em}.hero h1{font-size:clamp(32px,5vw,54px);line-height:1.07;letter-spacing:-.045em;max-width:790px;margin:10px 0}.hero p{color:var(--muted);max-width:720px;margin:12px 0}.layout{max-width:1160px;margin:0 auto;padding:0 22px 50px;display:grid;grid-template-columns:minmax(320px,.88fr) minmax(360px,1.12fr);gap:18px}.panel{background:linear-gradient(160deg,rgba(23,37,59,.97),rgba(17,28,46,.97));border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 18px 45px #0003}.panel h2{font-size:19px;margin:0 0 14px}.muted,small{color:var(--muted)}textarea{width:100%;min-height:190px;background:#0c1627;border:1px solid #354866;border-radius:12px;color:var(--ink);padding:13px;resize:vertical}input[type=file]{width:100%;padding:12px;background:#0c1627;border:1px dashed #53708e;border-radius:12px;color:var(--muted)}.actions{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}.btn{border:1px solid #466080;background:#1d304c;color:var(--ink);padding:10px 13px;border-radius:10px;cursor:pointer}.btn:hover{filter:brightness(1.16)}.btn.primary{background:linear-gradient(110deg,#70caff,#a4f4d0);border:0;color:#07213a;font-weight:800}.notice{border-radius:10px;padding:10px 12px;margin:12px 0;color:var(--muted);background:#0e192a}.notice.success{color:var(--mint);background:#0b2a24}.notice.warn{color:var(--amber);background:#302615}.tag{display:inline-block;background:#203752;color:var(--blue);border:1px solid #395976;border-radius:999px;padding:3px 9px;font-size:12px;font-weight:750}.fact{border:1px solid var(--line);border-radius:13px;padding:14px;background:#101a2c;margin:10px 0}.fact.risk{border-color:#765445;background:#2b211e}.fact p{margin:9px 0}.fact small{display:block;border-left:2px solid #7397b4;padding-left:8px}.row{display:flex;justify-content:space-between;gap:10px;align-items:center}.confidence{font-size:11px;color:var(--muted)}.todo{display:flex;gap:10px;padding:10px;border-bottom:1px solid var(--line);align-items:flex-start}.todo small{display:block;font-size:12px}blockquote{margin:9px 0;padding:10px 13px;border-left:3px solid var(--blue);background:#0d1829;border-radius:0 9px 9px 0}blockquote small{display:block;margin-top:5px}details{margin:12px 0;color:var(--muted)}summary{cursor:pointer;color:var(--blue)}.disclaimer{margin-top:18px;border-top:1px solid var(--line);padding-top:13px;color:var(--amber);font-size:13px}.model{font-size:12px;color:var(--muted);margin:8px 0 14px}.sr{position:absolute;left:-9999px}footer{max-width:1160px;padding:0 22px 32px;margin:auto;color:var(--muted);font-size:12px} [hidden]{display:none!important}
-    @media(max-width:800px){.layout{grid-template-columns:1fr}header{padding-top:22px}.panel{padding:17px}.row{align-items:flex-start;flex-direction:column}}
+    *{box-sizing:border-box}
+    body{margin:0;background:radial-gradient(ellipse at 15% 0%,#183052 0,transparent 35%),var(--bg);color:var(--ink);font:16px/1.55 system-ui,"Segoe UI",sans-serif}
+    button,input,textarea,select{font:inherit}
+    header{max-width:1160px;margin:auto;padding:30px 22px 18px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+    .brand{font-weight:800;font-size:20px;letter-spacing:-.03em}.brand span{color:var(--blue)}
+    .hero{max-width:1160px;margin:0 auto;padding:8px 22px 24px}
+    .kicker{text-transform:uppercase;color:var(--mint);font-size:12px;font-weight:800;letter-spacing:.13em}
+    .hero h1{font-size:clamp(32px,5vw,52px);line-height:1.07;letter-spacing:-.045em;max-width:790px;margin:10px 0}
+    .hero p{color:var(--muted);max-width:720px;margin:12px 0}
+    .layout{max-width:1160px;margin:0 auto;padding:0 22px 50px;display:grid;grid-template-columns:minmax(320px,.86fr) minmax(360px,1.14fr);gap:18px;align-items:start}
+    .panel{background:linear-gradient(160deg,rgba(23,37,59,.97),rgba(17,28,46,.97));border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 18px 45px #0003}
+    .panel h2{font-size:19px;margin:0 0 12px}
+    .muted,small{color:var(--muted)}
+    textarea{width:100%;min-height:190px;background:#0c1627;border:1px solid #354866;border-radius:12px;color:var(--ink);padding:13px;resize:vertical}
+    input[type=file]{width:100%;padding:12px;background:#0c1627;border:1px dashed #53708e;border-radius:12px;color:var(--muted)}
+    .actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+    .btn{border:1px solid #466080;background:#1d304c;color:var(--ink);padding:9px 13px;border-radius:10px;cursor:pointer;font-size:14px}
+    .btn:hover{filter:brightness(1.16)}
+    .btn.primary{background:linear-gradient(110deg,#70caff,#a4f4d0);border:0;color:#07213a;font-weight:800}
+    .btn.chip{padding:5px 10px;border-radius:999px;font-size:12px;background:#13233b;border-color:#324d6f}
+    .btn.chip.active{background:#24476e;border-color:var(--blue);color:var(--blue);font-weight:700}
+    .notice{border-radius:10px;padding:10px 12px;margin:12px 0;color:var(--muted);background:#0e192a;font-size:14px}
+    .notice.success{color:var(--mint);background:#0b2a24}
+    .notice.warn{color:var(--amber);background:#302615}
+    .tag{display:inline-block;background:#203752;color:var(--blue);border:1px solid #395976;border-radius:999px;padding:3px 9px;font-size:12px;font-weight:750}
+    .tag.secondary{background:#192c40;color:var(--mint);border-color:#2e5c55}
+    .tag.page{background:#122036;color:var(--muted);border-color:#2e425e;font-weight:600}
+    .tag.span{background:#1b2c43;color:var(--amber);border-color:#5b4b2b;font-weight:600}
+    .tag.risk-tag{background:#3a2220;color:var(--red);border-color:#7d4440}
+    .tags{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+    .metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}
+    .metric{background:#0d1728;border:1px solid var(--line);border-radius:12px;padding:10px}
+    .metric strong{display:block;font-size:20px;line-height:1.15;color:var(--ink)}
+    .metric span{font-size:11px;color:var(--muted)}
+    .fact{border:1px solid var(--line);border-radius:13px;padding:14px;background:#101a2c;margin:10px 0}
+    .fact.risk{border-color:#765445;background:#2b211e}
+    .fact p{margin:9px 0}
+    .fact small{display:block;border-left:2px solid #7397b4;padding-left:8px;margin-top:6px}
+    .signals{font-size:12px;color:var(--muted);margin-top:6px}
+    .row{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+    .confidence{font-size:11px;color:var(--muted)}
+    .todo{display:flex;gap:10px;padding:10px;border-bottom:1px solid var(--line);align-items:flex-start}
+    .todo small{display:block;font-size:12px}
+    blockquote{margin:9px 0;padding:10px 13px;border-left:3px solid var(--blue);background:#0d1829;border-radius:0 9px 9px 0}
+    blockquote small{display:block;margin-top:5px}
+    details{margin:12px 0;color:var(--muted)}
+    summary{cursor:pointer;color:var(--blue);font-size:14px}
+    .disclaimer{margin-top:18px;border-top:1px solid var(--line);padding-top:13px;color:var(--amber);font-size:13px}
+    .model{font-size:12px;color:var(--muted);margin:8px 0 14px}
+    .eval-table{width:100%;border-collapse:collapse;font-size:12px;margin-top:8px}
+    .eval-table th,.eval-table td{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left}
+    footer{max-width:1160px;padding:0 22px 32px;margin:auto;color:var(--muted);font-size:12px}
+    [hidden]{display:none!important}
+    @media(max-width:860px){.layout{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}header{padding-top:22px}.panel{padding:17px}.row{align-items:flex-start;flex-direction:column}}
   </style>
 </head>
 <body>
-  <header><div class="brand">Plain<span>Doc</span></div><span class="tag">Private by default · Local AI</span></header>
-  <section class="hero"><div class="kicker">Documents, made understandable</div><h1>Know what matters. See the exact line it came from.</h1><p>For international students and local residents reading housing and public-service notices. PlainDoc finds dates, amounts, duties and concerning clauses, then keeps each result tied to the source text.</p></section>
+  <header>
+    <div class="brand">Plain<span>Doc</span></div>
+    <span class="tag">Private by default · Local AI</span>
+  </header>
+  <section class="hero">
+    <div class="kicker">Documents, made understandable</div>
+    <h1>Know what matters. See the exact line it came from.</h1>
+    <p>For international students and local residents reading housing and public-service notices. PlainDoc finds dates, amounts, duties and concerning clauses locally in your browser, keeping each result tied to the exact source line.</p>
+  </section>
   <main class="layout">
-    <section class="panel"><h2>1 · Add a document</h2>
-      <label for="fileInput">PDF, photo, or text file (up to 15 MB)</label><input id="fileInput" type="file" accept="application/pdf,image/*,.txt,.md">
+    <section class="panel">
+      <h2>1 · Add a document</h2>
+      <label for="fileInput">PDF, photo, or text file (up to 15 MB)</label>
+      <input id="fileInput" type="file" accept="application/pdf,image/*,.txt,.md">
       <p class="muted">PDF text is extracted in your browser. Photos use browser OCR (English + Korean). You can also paste text directly.</p>
-      <textarea id="docText" aria-label="Document text" placeholder="Paste the document text here. Try the fictional sample below."></textarea>
-      <div class="actions"><button id="analyzeButton" class="btn primary">Analyze on this device</button><button id="sampleButton" class="btn">Load fictional sample</button><button id="clearButton" class="btn">Clear document</button></div>
+      <textarea id="docText" aria-label="Document text" placeholder="Paste the document text here, or load one of the fictional samples below."></textarea>
+      <div class="actions">
+        <button id="analyzeButton" class="btn primary">Analyze on this device</button>
+        <button id="sampleButton" class="btn">Load fictional sample</button>
+        <button id="sampleKoButton" class="btn">Load Korean sample (한국어 예시)</button>
+        <button id="clearButton" class="btn">Clear document</button>
+      </div>
       <div id="status" class="notice" role="status">Your document stays in this browser tab. It is not saved or uploaded by PlainDoc.</div>
-      <details><summary>Read the fictional two-page sample text</summary><p id="sampleText"></p></details>
+      <details>
+        <summary>Read the fictional two-page sample text</summary>
+        <p id="sampleText"></p>
+      </details>
+      <details id="modelEvalDetails">
+        <summary>Inspect local AI model &amp; synthetic benchmark</summary>
+        <div id="modelEvalBody" class="muted" style="margin-top:8px;font-size:13px">Open to compute live Leave-One-Out cross-validation on the built-in synthetic examples.</div>
+      </details>
     </section>
-    <section class="panel"><h2>2 · Review source-backed results</h2>
+
+    <section class="panel">
+      <h2>2 · Review source-backed results</h2>
       <div id="results" hidden>
-        <div class="row"><strong id="docTitle"></strong><span class="tag">Review every item</span></div>
+        <div class="row">
+          <strong id="docTitle"></strong>
+          <span class="tag">Review every item</span>
+        </div>
         <div id="modelBadge" class="model"></div>
-        <h2 style="margin-top:20px">Plain-language summary</h2>
-        <label for="summaryLanguage">Summary language</label>
-        <select id="summaryLanguage" style="padding:10px;background:#0c1627;border:1px solid #354866;border-radius:9px;color:var(--ink)"><option value="auto">Same language as document</option><option value="en">English</option><option value="ko">한국어</option></select>
-        <label class="todo" style="margin-top:8px"><input id="allowTranslation" type="checkbox"><span>Allow free cross-language translation for this session<small>If selected, the summary or question text is sent to MyMemory; it may contain document details. Off by default.</small></span></label>
+        <div id="metricsBar" class="metrics" aria-label="Document analysis overview"></div>
+
+        <h2 style="margin-top:18px">Plain-language summary</h2>
+        <div class="row" style="margin-bottom:8px">
+          <label for="summaryLanguage">Summary language</label>
+          <select id="summaryLanguage" style="padding:8px 10px;background:#0c1627;border:1px solid #354866;border-radius:9px;color:var(--ink)">
+            <option value="auto">Same language as document</option>
+            <option value="en">English</option>
+            <option value="ko">한국어</option>
+          </select>
+        </div>
+        <label class="todo" style="margin-top:6px">
+          <input id="allowTranslation" type="checkbox">
+          <span>Allow free cross-language translation for this session<small>If selected, the summary or question text is sent to MyMemory; it may contain document details. Off by default.</small></span>
+        </label>
         <div class="fact" style="white-space:pre-wrap" id="summaryText"></div>
-        <button id="summaryButton" class="btn">Make / translate summary</button>
+        <div class="actions">
+          <button id="summaryButton" class="btn">Make / translate summary</button>
+          <button id="copySummaryButton" class="btn">Copy summary</button>
+        </div>
+
+        <h2 style="margin-top:20px">Source-backed key facts</h2>
+        <div id="categoryFilters" class="actions" role="group" aria-label="Filter clauses by category"></div>
         <div id="clauseList"></div>
-        <h2 style="margin-top:22px">Potentially risky wording</h2><div id="riskList"></div>
-        <h2 style="margin-top:22px">Next steps</h2><div id="checklist"></div>
+
+        <h2 style="margin-top:22px">Potentially risky wording</h2>
+        <div id="riskList"></div>
+
+        <div class="row" style="margin-top:22px">
+          <h2 style="margin:0">Next steps</h2>
+          <span id="checklistProgress" class="confidence"></span>
+        </div>
+        <div id="checklist"></div>
+
         <h2 style="margin-top:22px">Ask about this document</h2>
-        <form id="questionForm"><label for="question">Question</label><input id="question" type="text" style="width:100%;padding:10px;background:#0c1627;border:1px solid #354866;border-radius:9px;color:var(--ink)" placeholder="For example: When is rent due?">
-        <div class="actions"><button type="submit" id="questionButton" class="btn">Find the source line</button><button type="button" id="downloadButton" class="btn">Download checklist JSON</button></div></form>
+        <div id="quickQuestions" class="actions" aria-label="Suggested document questions"></div>
+        <form id="questionForm">
+          <label for="question">Question</label>
+          <input id="question" type="text" style="width:100%;padding:10px;background:#0c1627;border:1px solid #354866;border-radius:9px;color:var(--ink)" placeholder="For example: When is rent due? or 월세는 얼마인가요?">
+          <div class="actions">
+            <button type="submit" id="questionButton" class="btn">Find the source line</button>
+            <button type="button" id="downloadButton" class="btn">Download checklist JSON</button>
+            <button type="button" id="downloadMdButton" class="btn">Download Markdown report</button>
+          </div>
+        </form>
         <div id="questionAnswer" aria-live="polite"></div>
       </div>
       <p class="muted" id="emptyHint">Your summary, key facts, checklist and document-only answers appear here after analysis.</p>
       <div class="disclaimer">PlainDoc is not legal, financial, housing or medical advice. It can miss or misread clauses. Verify the original and contact a qualified person or official service before acting.</div>
     </section>
   </main>
-  <footer>Local Multinomial Naive Bayes clause classifier trained on synthetic examples. It flags and organizes source sentences; it does not generate legal conclusions. Photo OCR and PDF reading use open-source libraries loaded from public CDNs. Uploaded content remains in this tab. Clear it before leaving a shared device.</footer>
+  <footer>Local Multinomial Naive Bayes clause classifier trained on synthetic English and Korean examples. It flags and organizes source sentences with transparent feature signals; it does not generate legal conclusions. Photo OCR and PDF reading use open-source libraries loaded from public CDNs. Uploaded content remains in this tab. Clear it before leaving a shared device.</footer>
   <script type="module" src="./app.js"></script>
 </body>
 </html>
-
