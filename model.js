@@ -44,7 +44,7 @@ const TRAINING = {
   ],
 };
 
-const STOP = new Set("the a an and or if then of to in on at for is are be this that with from by as your you we our it may can must will shall not before after within into on their they them".split(" "));
+const STOP = new Set("the a an and or if then of to in on at for is are be this that with from by as your you we our it may can must will shall not before after within into on their they them what which who whom whose where when why how does do did has have had would could should tell explain me about please".split(" "));
 const CATEGORIES = Object.keys(TRAINING);
 
 function tokens(text) {
@@ -101,11 +101,16 @@ export function answerFromDocument(question, clauses) {
     const words = tokens(c.quote);
     const unique = new Set(words);
     const overlap = [...q].filter(t => unique.has(t)).length;
-    const coverage = overlap / Math.max(1, Math.min(q.size, 6));
+    const coverage = overlap / q.size;
     return { clause: c, score: coverage + Math.min(c.confidence, 0.95) * 0.05, overlap };
   }).filter(x => x.overlap > 0).sort((a, b) => b.score - a.score);
   if (!ranked.length || ranked[0].score < 0.08) return { found: false, text: "The document does not say. 문서에서 답을 찾지 못했습니다.", quotes: [] };
-  const best = ranked.slice(0, 3).map(x => x.clause);
+  const candidates = ranked.slice(0, 3);
+  const supported = new Set(candidates.flatMap(({ clause }) => tokens(clause.quote).filter(t => q.has(t))));
+  // Avoid treating one shared word (for example, "landlord") as evidence for
+  // an otherwise unsupported question (for example, a landlord's car color).
+  if (supported.size / q.size < 0.45) return { found: false, text: "The document does not say. 문서에서 답을 찾지 못했습니다.", quotes: [] };
+  const best = candidates.map(x => x.clause);
   return { found: true, text: "I found these relevant lines. 아래 문서 문구를 확인하세요.", quotes: best.map(c => c.quote) };
 }
 
